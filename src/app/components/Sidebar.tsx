@@ -60,7 +60,7 @@ export default function Sidebar({ activePanel, setActivePanel }: SidebarProps) {
           <path strokeLinecap="round" strokeLinejoin="round" d="M14 2v6h6M16 13H8m8 4H8m2-8H8" />
         </svg>
       ),
-      allowedRoles: ["admin", "teacher"]
+      allowedRoles: ["admin", "teacher", "parent", "student", "public"]
     },
     {
       id: "cocurricular",

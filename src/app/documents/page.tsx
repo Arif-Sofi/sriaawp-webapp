@@ -1,30 +1,34 @@
-"use client";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import DepartmentsPanel from "../components/panels/DepartmentsPanel";
 
-import React from "react";
-import { PortalProvider } from "../(portal)/context/PortalContext";
-import PortalHeader from "../components/PortalHeader";
-import Sidebar from "../components/Sidebar";
-import DocumentsPanel from "../components/panels/DocumentsPanel";
-import AIAssistantDrawer from "../components/AIAssistantDrawer";
+export default async function DocumentsPage() {
+  const supabase = await createClient();
+  const { data: { user }, error: authError } = await supabase.auth.getUser();
+  if (authError || !user) redirect("/login");
 
-export default function DocumentsPage() {
+  const [profileResult, departmentsResult] = await Promise.all([
+    supabase.from("users").select("role").eq("id", user.id).single(),
+    supabase.from("departments").select("id, name, description").order("name"),
+  ]);
+  const canManage = !profileResult.error && profileResult.data?.role === "admin";
+
   return (
-    <PortalProvider>
-      <div className="w-full min-h-screen bg-slate-50 flex flex-col font-montserrat">
-        {/* Main Dashboard Header */}
-        <PortalHeader />
-
-        <div className="flex flex-1 flex-row">
-          {/* Dashboard Sidebar Navigation */}
-          <Sidebar activePanel="documents" />
-
-          {/* Individual Page Content */}
-          <DocumentsPanel />
-        </div>
-
-        {/* Global Agentic AI Chat Assistant Drawer */}
-        <AIAssistantDrawer />
+    <main className="min-h-screen bg-slate-50 px-5 py-10">
+      <div className="mx-auto max-w-4xl">
+        <nav aria-label="Account navigation" className="mb-8 flex flex-wrap gap-5 text-sm text-primary underline">
+          <Link href="/account">My account</Link>
+          <Link href="/">Portal demo</Link>
+        </nav>
+        <p className="text-sm font-semibold text-primary">SRIAAWP Portal</p>
+        <h1 className="mt-2 text-3xl font-bold">Departments</h1>
+        <p className="mt-2 text-sm text-slate-600">Signed in as {user.email}</p>
+        <p className="mt-4 rounded-xl bg-blue-50 p-4 text-sm text-blue-900">Departments are now saved to your school database. Document uploads will be available in a later step.</p>
+        {profileResult.error || departmentsResult.error ? (
+          <p role="alert" className="mt-6 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Departments could not be loaded. Check your connection and ask your administrator to verify that the department database setup is complete, then refresh.</p>
+        ) : <DepartmentsPanel departments={departmentsResult.data ?? []} canManage={canManage} />}
       </div>
-    </PortalProvider>
+    </main>
   );
 }

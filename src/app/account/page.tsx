@@ -34,7 +34,8 @@ export default async function AccountPage() {
         }}>
           <button className="mt-6 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">Sign out</button>
         </form>
-        <Link href="/" className="mt-6 block text-sm text-slate-500 underline">Browse the portal demo</Link>
+        <Link href="/documents" className="mt-6 block text-sm font-semibold text-primary underline">Open Departments</Link>
+        <Link href="/" className="mt-4 block text-sm text-slate-500 underline">Browse the portal demo</Link>
       </section>
     </main>
   );
