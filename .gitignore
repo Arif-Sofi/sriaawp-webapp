@@ -20,6 +20,9 @@
 # production
 /build
 
+#information
+/project-outline
+
 # misc
 .DS_Store
 *.pem
