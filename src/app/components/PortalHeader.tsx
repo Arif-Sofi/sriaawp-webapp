@@ -32,7 +32,7 @@ export default function PortalHeader() {
               SRIAAWP PORTAL
             </h1>
             <p className="text-[10px] text-gray-500 font-bold tracking-wider leading-none">
-              SCHOOL MANAGEMENT SYSTEM
+              DEMO — SCHOOL FEATURES USE SAMPLE DATA
             </p>
           </div>
         </Link>
@@ -48,6 +48,7 @@ export default function PortalHeader() {
 
       {/* Role Switcher Selector Widget & Control Panel */}
       <div className="flex items-center gap-4">
+        <Link href="/account" className="text-sm font-semibold text-primary underline">My account</Link>
         {/* Reset State Button */}
         <button
           onClick={() => {
