@@ -67,16 +67,18 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-12 flex items-center justify-center">
-      <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f1e2d1] px-5 py-12">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(84,26,26,.08),transparent_55%)]" />
+      <section className="relative w-full max-w-md rounded-3xl border border-secondary/15 bg-white p-7 shadow-xl sm:p-9">
         <Image src={schoolLogo} alt="SRIAAWP" className="mx-auto h-20 w-20 object-contain" priority />
-        <h1 className="mt-5 text-center text-2xl font-bold">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
+        <p className="mt-2 text-center text-[10px] font-black tracking-[.18em] text-primary">SEKOLAH RENDAH ISLAM AL-AMIN</p>
+        <h1 className="mt-4 text-center text-2xl font-black text-slate-900">{mode === "login" ? "Welcome back" : "Create your account"}</h1>
         <p className="mt-2 text-center text-sm text-slate-600">SRIAAWP school portal</p>
         <div className="my-6 grid grid-cols-2 gap-2" aria-label="Account options">
           {(["login", "signup"] as const).map((tab) => (
             <button key={tab} type="button" disabled={busy} aria-pressed={mode === tab}
               onClick={() => { setMode(tab); setError(""); setMessage(""); }}
-              className={`rounded-lg px-3 py-2 text-sm font-semibold ${mode === tab ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>
+              className={`rounded-xl px-3 py-2 text-sm font-bold ${mode === tab ? "bg-primary text-white" : "bg-[#f8f3ed] text-slate-700"}`}>
               {tab === "login" ? "Sign in" : "Create account"}
             </button>
           ))}
@@ -84,23 +86,23 @@ export default function LoginPage() {
         <form key={mode} onSubmit={submit} className="space-y-4">
           {mode === "signup" && <>
             <label className="block text-sm font-medium">Full name
-              <input name="name" autoComplete="name" required maxLength={120} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+              <input name="name" autoComplete="name" required maxLength={120} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-primary" />
             </label>
             <label className="block text-sm font-medium">Phone <span className="font-normal text-slate-500">(optional)</span>
-              <input name="phone" type="tel" autoComplete="tel" maxLength={30} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+              <input name="phone" type="tel" autoComplete="tel" maxLength={30} className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-primary" />
             </label>
           </>}
           <label className="block text-sm font-medium">Email
-            <input name="email" type="email" autoComplete="email" required className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+            <input name="email" type="email" autoComplete="email" required className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-primary" />
           </label>
           <label className="block text-sm font-medium">Password
             <input name="password" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"}
-              minLength={mode === "signup" ? 8 : undefined} required className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+              minLength={mode === "signup" ? 8 : undefined} required className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 outline-primary" />
           </label>
           {mode === "signup" && <p className="text-xs text-slate-600">Use at least 8 characters. New accounts start with the student role. School staff manage role changes.</p>}
           {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
           {message && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-800">{message}</p>}
-          <button disabled={busy} className="w-full rounded-lg bg-primary px-4 py-3 font-semibold text-white disabled:opacity-50">
+          <button disabled={busy} className="w-full rounded-xl bg-primary px-4 py-3 font-bold text-white shadow-sm disabled:opacity-50">
             {busy ? "Please wait…" : mode === "login" ? "Sign in" : "Create account"}
           </button>
           <button type="submit" value="resend" formNoValidate disabled={busy} className="w-full text-sm text-slate-600 underline disabled:opacity-50">Resend confirmation email</button>

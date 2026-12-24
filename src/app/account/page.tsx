@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import AccountForm from "./AccountForm";
+import PortalFrame from "../components/PortalFrame";
 
 export default async function AccountPage() {
   const supabase = await createClient();
@@ -15,11 +15,10 @@ export default async function AccountPage() {
     .single();
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-12">
-      <section className="mx-auto max-w-xl rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-        <p className="text-sm font-semibold text-primary">SRIAAWP Portal</p>
-        <h1 className="mt-2 text-2xl font-bold">My school profile</h1>
-        <p className="mt-2 text-sm text-slate-600">You are signed in as {user.email}.</p>
+    <PortalFrame active="account"><section className="mx-auto max-w-2xl rounded-3xl border border-secondary/15 bg-white p-6 shadow-sm md:p-8">
+        <p className="text-xs font-bold uppercase tracking-wide text-primary">Account settings</p>
+        <h1 className="mt-2 text-2xl font-black text-slate-800">My school profile</h1>
+        <p className="mt-2 text-sm text-slate-600">Your profile is connected to your school account.</p>
         {error || !profile ? (
           <div role="alert" className="mt-6 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
             Your sign-in worked, but your school profile could not be loaded. Ask your administrator to check the profile setup, then refresh this page.
@@ -34,9 +33,6 @@ export default async function AccountPage() {
         }}>
           <button className="mt-6 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold">Sign out</button>
         </form>
-        <Link href="/documents" className="mt-6 block text-sm font-semibold text-primary underline">Open Departments</Link>
-        <Link href="/" className="mt-4 block text-sm text-slate-500 underline">Browse the portal demo</Link>
-      </section>
-    </main>
+      </section></PortalFrame>
   );
 }
