@@ -20,10 +20,11 @@ export default async function DepartmentDocumentsPage({ params }: { params: Prom
   if (!department) notFound();
 
   return <PortalFrame active="departments" role={profile.role}><div className="mx-auto max-w-5xl">
-    <Link href="/documents" className="text-sm font-semibold text-primary underline">← All departments</Link>
-    <p className="mt-6 text-xs font-bold uppercase tracking-wide text-primary">Department Documents</p>
-    <h1 className="mt-2 text-3xl font-black text-slate-800">{department.name}</h1>
-    {department.description && <p className="mt-2 text-sm text-slate-600">{department.description}</p>}
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-secondary/10 pb-4">
+      <div><h1 className="text-2xl font-black text-slate-800">Department Storage Hub</h1><p className="mt-1 text-xs font-bold text-slate-500">Viewing: Storage / {department.name}</p></div>
+      <div className="flex gap-2"><Link href="/documents" className="rounded-xl border border-secondary/15 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-sm transition-colors hover:bg-slate-50">Back to folders</Link></div>
+    </div>
+    {department.description && <p className="mt-5 text-sm text-slate-600">{department.description}</p>}
     <DepartmentFiles departmentId={department.id} canUpload={["admin", "teacher"].includes(profile.role)} initialFiles={files ?? []} />
   </div></PortalFrame>;
 }
