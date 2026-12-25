@@ -15,7 +15,7 @@ export default async function AccountPage() {
     .single();
 
   return (
-    <PortalFrame active="account"><section className="mx-auto max-w-2xl rounded-3xl border border-secondary/15 bg-white p-6 shadow-sm md:p-8">
+    <PortalFrame active="account" role={profile?.role}><section className="mx-auto max-w-2xl rounded-3xl border border-secondary/15 bg-white p-6 shadow-sm md:p-8">
         <p className="text-xs font-bold uppercase tracking-wide text-primary">Account settings</p>
         <h1 className="mt-2 text-2xl font-black text-slate-800">My school profile</h1>
         <p className="mt-2 text-sm text-slate-600">Your profile is connected to your school account.</p>

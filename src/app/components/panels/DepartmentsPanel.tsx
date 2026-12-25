@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 type Department = { id: string; name: string; description: string };
@@ -10,7 +11,7 @@ type Props = { departments: Department[]; canManage: boolean };
 function errorMessage(error: unknown) {
   const code = typeof error === "object" && error !== null && "code" in error ? error.code : "";
   if (code === "23505") return "A department with that name already exists. Choose a different name.";
-  if (code === "23503") return "This department is still in use and cannot be deleted.";
+  if (code === "23503") return "This department has uploaded documents and cannot be deleted.";
   if (code === "42501") return "You do not have permission to make this change. Only admins can manage departments.";
   if (code === "PGRST116") return "No department was changed. It may have been removed, or your access has changed. Refresh and try again.";
   return "The change could not be saved. Check your connection and sign-in, then try again.";
@@ -110,7 +111,7 @@ export default function DepartmentsPanel({ departments, canManage }: Props) {
         <ul className="grid gap-4 md:grid-cols-2">
           {departments.map((department) => (
             <li key={department.id} className="rounded-2xl border border-slate-200 bg-white p-6">
-              <h2 className="break-words font-bold text-slate-900">{department.name}</h2>
+              <h2 className="break-words font-bold text-slate-900"><Link href={`/documents/${department.id}`} className="hover:text-primary hover:underline">{department.name}</Link></h2>
               <p className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-600">{department.description || "No description."}</p>
               {canManage && <div className="mt-5 flex gap-3">
                 <button disabled={busy} onClick={() => openEditor(department)} aria-label={`Edit ${department.name}`} className="rounded-lg border border-slate-300 px-3 py-2 text-sm disabled:opacity-50">Edit</button>

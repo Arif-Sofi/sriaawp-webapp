@@ -53,14 +53,14 @@ export default function Sidebar({ activePanel, setActivePanel }: SidebarProps) {
     },
     {
       id: "documents",
-      label: "Departments Hub",
+      label: "Department Documents",
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M8 4H6a2 2 0 00-2 2v12a2 2 0 002 2h12a2 2 0 002-2V8l-6-6H8z" />
           <path strokeLinecap="round" strokeLinejoin="round" d="M14 2v6h6M16 13H8m8 4H8m2-8H8" />
         </svg>
       ),
-      allowedRoles: ["admin", "teacher", "parent", "student", "public"]
+      allowedRoles: ["admin", "teacher"]
     },
     {
       id: "cocurricular",

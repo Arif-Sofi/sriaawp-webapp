@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import schoolLogo from "@/images/logo.png";
+import schoolBg from "@/images/school_bg.png";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -68,6 +69,16 @@ export default function LoginPage() {
 
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#f1e2d1] px-5 py-12">
+      <Image
+        src={schoolBg}
+        alt="School Background"
+        fill
+        className="object-cover pointer-events-none"
+        priority
+      />
+
+      {/* 2. 50% opacity dark overlay */}
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-[2px] pointer-events-none z-0" />
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(84,26,26,.08),transparent_55%)]" />
       <section className="relative w-full max-w-md rounded-3xl border border-secondary/15 bg-white p-7 shadow-xl sm:p-9">
         <Image src={schoolLogo} alt="SRIAAWP" className="mx-auto h-20 w-20 object-contain" priority />
@@ -79,7 +90,7 @@ export default function LoginPage() {
             <button key={tab} type="button" disabled={busy} aria-pressed={mode === tab}
               onClick={() => { setMode(tab); setError(""); setMessage(""); }}
               className={`rounded-xl px-3 py-2 text-sm font-bold ${mode === tab ? "bg-primary text-white" : "bg-[#f8f3ed] text-slate-700"}`}>
-              {tab === "login" ? "Sign in" : "Create account"}
+              {tab === "login" ? "Login" : "Create account"}
             </button>
           ))}
         </div>
