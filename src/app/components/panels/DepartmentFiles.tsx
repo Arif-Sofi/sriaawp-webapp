@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 type FileRecord = {
@@ -107,9 +108,10 @@ export default function DepartmentFiles({ departmentId, canUpload, initialFiles 
   }
 
   return <section className="mt-6 space-y-5">
-    {canUpload && <div className="flex justify-end">
-      <button onClick={() => { setError(""); setMessage(""); setUploadFile(null); setUploadName(""); setShowUpload(true); }} className="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white shadow hover:bg-primary/95">↑ Upload Document</button>
-      </div>}
+    <div className="flex items-center justify-between gap-3">
+      <Link href="/documents" className="rounded-xl border border-secondary/15 bg-white px-3.5 py-2 text-xs font-bold text-slate-800 shadow-sm transition-colors hover:bg-slate-50">Back to folders</Link>
+      {canUpload && <button onClick={() => { setError(""); setMessage(""); setUploadFile(null); setUploadName(""); setShowUpload(true); }} className="rounded-xl bg-primary px-4 py-2 text-xs font-bold text-white shadow hover:bg-primary/95">↑ Upload Document</button>}
+    </div>
     {showUpload && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget && !busy) setShowUpload(false); }}>
       <div role="dialog" aria-modal="true" aria-labelledby="upload-title" className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
         <h2 id="upload-title" className="text-lg font-black text-slate-800">Upload PDF Document</h2>
