@@ -40,7 +40,7 @@ export default function DepartmentFiles({ departmentId, canUpload, initialFiles 
     const baseName = uploadName.trim().replace(/\.pdf$/i, "").replace(/[\\/\u0000-\u001f]/g, "_");
     const safeName = `${baseName}.pdf`;
     if (!baseName || safeName.length > 255) { setError("Enter a name between 1 and 251 characters."); setBusy(false); return; }
-    const { error: storageError } = await supabase.storage.from("department-documents").upload(path, file, { contentType: "application/pdf", upsert: false });
+    const { error: storageError } = await supabase.storage.from("department-documents").upload(path, file, { contentType: "application/pdf", cacheControl: "0", upsert: false });
     if (storageError) { setError("Upload failed. Check your connection and try again."); setBusy(false); return; }
     const { error: recordError } = await supabase.from("department_documents").insert({ department_id: departmentId, storage_path: path, file_name: safeName, uploaded_by: user.id, file_size: file.size });
     if (recordError) {
@@ -52,12 +52,28 @@ export default function DepartmentFiles({ departmentId, canUpload, initialFiles 
   }
 
   async function download(file: FileRecord) {
-    setBusy(true); setError("");
-    const { data, error } = await createClient().storage.from("department-documents").download(file.storage_path);
-    if (error || !data) { setError("Download failed. Check your connection and staff access."); setBusy(false); return; }
-    const url = URL.createObjectURL(data);
-    const anchor = document.createElement("a"); anchor.href = url; anchor.download = file.file_name; anchor.click();
-    URL.revokeObjectURL(url); setBusy(false);
+    setBusy(true);
+    setError("");
+    try {
+      const response = await fetch(`/api/department-documents/${file.id}/view`, { cache: "no-store" });
+      if (response.status === 404) {
+        setError("This PDF is no longer available for download.");
+        router.refresh();
+        return;
+      }
+      if (!response.ok) throw new Error("Download failed");
+
+      const url = URL.createObjectURL(await response.blob());
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = file.file_name;
+      anchor.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setError("Download failed. Check your connection and staff access.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function rename(event: FormEvent<HTMLFormElement>, file: FileRecord) {
@@ -83,8 +99,8 @@ export default function DepartmentFiles({ departmentId, canUpload, initialFiles 
     if (storageError && !/not found|404/i.test(storageError.message)) {
       setError("The PDF is marked for deletion, but Storage cleanup did not finish. Use Retry delete to try again."); setBusy(false); router.refresh(); return;
     }
-    const { error: recordError } = await supabase.from("department_documents").delete().eq("id", file.id).not("deleting_at", "is", null);
-    if (recordError) {
+    const { data: deletedRows, error: recordError } = await supabase.from("department_documents").delete().eq("id", file.id).not("deleting_at", "is", null).select("id");
+    if (recordError || !deletedRows?.length) {
       setError("The PDF file was removed, but its record still needs cleanup. Use Retry delete to finish."); setBusy(false); router.refresh(); return;
     }
     setMessage("Document deleted."); setBusy(false); router.refresh();

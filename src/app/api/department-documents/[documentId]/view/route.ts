@@ -20,7 +20,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ doc
     .maybeSingle();
   if (recordError || !record || record.deleting_at) return new Response("Document not found", { status: 404 });
 
-  const { data: file, error: fileError } = await supabase.storage.from("department-documents").download(record.storage_path);
+  const { data: file, error: fileError } = await supabase.storage
+    .from("department-documents")
+    .download(record.storage_path, { cacheNonce: crypto.randomUUID() }, { cache: "no-store" });
   if (fileError || !file) return new Response("Unable to open document", { status: 404 });
 
   return new Response(file.stream(), {
